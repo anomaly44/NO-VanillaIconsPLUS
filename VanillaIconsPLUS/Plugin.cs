@@ -114,6 +114,8 @@ public class Plugin : BaseUnityPlugin
             "com.hellcat92.vanillaiconsplus_AA_Whitelist.cfg"), Logger);
 
         aaWhiteList.ReadAAList();
+        
+        AAOnlySelect.Init(Config);
 
         // ============================================================
         // PATCHING
@@ -191,6 +193,13 @@ public class Plugin : BaseUnityPlugin
     }
 
     internal static void LogError(string message) => _log?.LogError(message);
+    
+    internal static void LogInfo(string message) => _log?.LogInfo(message);
+    
+    private void Update()
+    {
+        AAOnlySelect.Tick();
+    }
 
     // Legacy (canvas) HUD markers cache their colour, so re-evaluate it
     internal static void RefreshHUDIcons()
