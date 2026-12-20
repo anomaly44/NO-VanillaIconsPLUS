@@ -499,7 +499,9 @@ public static class PhysicalNameLabels
         text.raycastTarget = false;
         text.text = string.Empty;
 
-        return new Label { go = go, transform = transform, text = text };
+        // Adding a TextMeshPro swaps the plain Transform for a RectTransform and destroys the old one,
+        // so the transform captured above must not be kept.
+        return new Label { go = go, transform = text.rectTransform, text = text };
     }
 
     private static void Release(Label label)
