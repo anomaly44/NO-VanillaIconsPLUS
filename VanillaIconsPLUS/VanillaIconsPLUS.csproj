@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <Game_Path>Y:\Games\steamapps\common\Nuclear Option\NuclearOption_Data\Managed</Game_Path>
+        <Game_Path Condition="'$(Game_Path)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\NuclearOption_Data\Managed</Game_Path>
         <TargetFramework>net472</TargetFramework>
-        <Version>1.5.5</Version>
+        <Version>1.5.6</Version>
         <AssemblyName>Com.Hellcat92.VanillaIconsPLUS_$(Version)</AssemblyName>
         <RootNamespace>VanillaIconsPLUS</RootNamespace>
         <Authors>Hellcat92;Appulcake</Authors>
@@ -32,6 +32,7 @@
         <Reference Include="UnityEngine.UI" HintPath="$(Game_Path)\UnityEngine.UI.dll" Private="False" Publicize="True"/>
         <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(Game_Path)\UnityEngine.TextRenderingModule.dll" Private="False" Publicize="True"/>
         <Reference Include="Mirage" HintPath="$(Game_Path)\Mirage.dll" Private="False" Publicize="True"/>
+        <Reference Include="Unity.Collections" HintPath="$(Game_Path)\Unity.Collections.dll" Private="False"/>
         <Reference Include="Unity.TextMeshPro" HintPath="$(Game_Path)\Unity.TextMeshPro.dll" Private="False" Publicize="True"/>
     </ItemGroup>
 
